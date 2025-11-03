@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2 Guyz Pizza & Grill | Gourmet Pizza and Legendary Grills</title>
+    <!-- Load Tailwind CSS --><script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f7f7;
+            color: #1a1a1a;
+        }
+        .section-heading {
+            border-left: 6px solid #ef4444; /* red-500 */
+            padding-left: 0.75rem;
+            font-weight: 800;
+            color: #1a1a1a;
+        }
+        .food-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .food-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(239, 68, 68, 0.4);
+        }
+
+        /* Custom style for the Hero Section background with parallax effect */
+        .hero-parallax {
+            background-image: url('https://www.shutterstock.com/image-photo/bbq-grill-flame-hot-burning-260nw-50160826.jpg');
+            background-size: cover;
+            background-position: center center;
+            background-attachment: fixed; /* This creates the parallax effect */
+            position: relative;
+        }
+
+        /* Overlay to make text readable on the background image */
+        .hero-parallax::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6); /* Dark overlay */
+            z-index: 1;
+        }
+
+        /* Ensure content is above the overlay */
+        .hero-parallax > div {
+            position: relative;
+            z-index: 2;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header & Navigation --><header class="bg-white shadow-md sticky top-0 z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <h1 class="text-3xl font-extrabold text-red-600 tracking-tight">2 Guyz</h1>
+            <nav class="hidden md:flex space-x-8">
+                <a href="#menu" class="text-gray-700 hover:text-red-600 font-medium transition duration-300">Menu</a>
+                <a href="#about" class="text-gray-700 hover:text-red-600 font-medium transition duration-300">About</a>
+                <a href="#contact" class="text-gray-700 hover:text-red-600 font-medium transition duration-300">Contact</a>
+            </nav>
+            <button class="md:hidden p-2 rounded-lg text-gray-700 hover:bg-gray-100">
+                <!-- Simple Menu Icon (Hamburger SVG) --><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section (with Parallax Background) --><section class="hero-parallax text-white pt-24 pb-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="text-xl font-medium mb-3">TWO GUYZ. ONE KITCHEN. ALL THE FLAVOR.</p>
+            <h2 class="text-5xl md:text-7xl font-extrabold tracking-tighter mb-6">
+                Pizza & Grill, Perfected.
+            </h2>
+            <p class="text-xl max-w-2xl mx-auto mb-8">
+                From our signature wood-fired pizzas to our succulent, smoky beef ribs—we master two worlds so you only have to choose one place to eat.
+            </p>
+            <a href="#menu" class="inline-block px-8 py-3 bg-white text-red-700 text-lg font-bold rounded-full shadow-lg hover:bg-gray-100 transition duration-300 transform hover:scale-105">
+                Explore the Menu
+            </a>
+        </div>
+    </section>
+
+    <!-- Menu Section (Updated with ALL items and collapsible structure) --><section id="menu" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h3 class="text-4xl section-heading mb-12">Our Full Menu</h3>
+
+            <!-- 1. The Pizza Guyz (Classics & Specialty) --><div class="mb-16">
+                <!-- Clickable Header for Collapsing -->
+                <div class="cursor-pointer flex justify-between items-center pb-4" onclick="toggleMenu('pizza-menu-content')">
+                    <h4 class="text-3xl font-extrabold text-red-600 flex items-center mb-0">
+                        <span class="mr-3">🍕</span> The Pizza Guyz (Classics & Specialty)
+                    </h4>
+                    <!-- Initial State: Open (rotate-180) for this section -->
+                    <svg id="pizza-menu-arrow" class="w-6 h-6 text-red-600 transform transition-transform duration-300 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </div>
+                <!-- Menu Content - Starts Open -->
+                <div id="pizza-menu-content" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-4">
+                    <!-- PIZZA CLASSICS -->
+                    <div class="food-card bg-gray-50 p-6 rounded-xl border border-gray-200">
+                        <h5 class="text-xl font-bold mb-2">Margherita Pizza</h5>
+                        <p class="text-sm text-gray-500 mb-4">Traditional pizza with a rich Napolitana base topped with creamy mozzarella cheese and finished with a garlic butter glaze.</p>
+                        <span class="text-2xl font-extrabold text-red-700">from R143.00</span>
+                    </div>
+                    <div class="food-card bg-gray-50 p-6 rounded-xl border border-gray-200">
+                        <h5 class="text-xl font-bold mb-2">Garlic & Mushroom Pizza</h5>
+                        <p class="text-sm text-gray-500 mb-4">Savoury pizza with garlic butter base, topped with fresh mushrooms and melted mozzarella cheese, finished with a garlic butter glaze.</p>
+                        <span class="text-2xl font-extrabold text-red-700">from R150.00</span>
+                    </div>
+                    <div class="food-card bg-gray-50 p-6 rounded-xl border border-gray-200">
+                        <h5 class="text-xl font-bold mb-2">2 Cheese Chilli Pizza</h5>
+                        <p class="text-sm text-gray-500 mb-4">Flavourful pizza with garlic butter base, layered with melted mozzarella and cheddar cheese, choice of garlic or chilli, finished with a garlic butter glaze.</p>
+                        <span class="text-2xl font-extrabold text-red-700">from R160.00</span>
+                    </div>
+
+                    <!-- PIZZA SPECIALITY -->
+                    <div class="food-card bg-gray-100 p-6 rounded-xl border border-red-300">
+                        <h5 class="text-xl font-bold mb-2 text-red-800">Steak Pizza (Speciality)</h5>
+                        <p class="text-sm text-gray-600 mb-4">Gourmet pizza with Napolitana base, tender steak strips in your choice of masala or BBQ sauce, fresh tomato, peppers, coriander and mozzarella, finished with a garlic butter glaze.</p>
+                        <span class="text-2xl font-extrabold text-red-700">from R213.00</span>
+                    </div>
+                    <div class="food-card bg-gray-100 p-6 rounded-xl border border-red-300">
+                        <h5 class="text-xl font-bold mb-2 text-red-800">Rib Pizza (Speciality)</h5>
+                        <p class="text-sm text-gray-600 mb-4">Hearty pizza with Napolitana base, red onion, tender beef ribs, mushrooms and mozzarella cheese, finished with a garlic butter glaze.</p>
+                        <span class="text-2xl font-extrabold text-red-700">from R247.00</span>
+                    </div>
+                    <div class="food-card bg-gray-100 p-6 rounded-xl border border-red-300">
+                        <h5 class="text-xl font-bold mb-2 text-red-800">Prawn Pizza (Speciality)</h5>
+                        <p class="text-sm text-gray-600 mb-4">Premium pizza with succulent grilled prawn meat, fresh avocado, red chilli, roasted garlic and mozzarella cheese.</p>
+                        <span class="text-2xl font-extrabold text-red-700">from R260.00</span>
+                    </div>
+                    <div class="food-card bg-gray-100 p-6 rounded-xl border border-red-300">
+                        <h5 class="text-xl font-bold mb-2 text-red-800">Chicken Mush & Feta Pizza (Speciality)</h5>
+                        <p class="text-sm text-gray-600 mb-4">Napolitana pizza with garlic butter base, topped with grilled chicken, mushrooms, crumbled feta and mozzarella cheese.</p>
+                        <span class="text-2xl font-extrabold text-red-700">from R202.00</span>
+                    </div>
+                    <div class="food-card bg-gray-100 p-6 rounded-xl border border-red-300">
+                        <h5 class="text-xl font-bold mb-2 text-red-800">Pepperoni Pizza (Speciality)</h5>
+                        <p class="text-sm text-gray-600 mb-4">Classic pizza with Napolitana base, generous slices of pepperoni and melted mozzarella cheese.</p>
+                        <span class="text-2xl font-extrabold text-red-700">from R189.00</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. The Burger Bar --><div class="mb-16">
+                <!-- Clickable Header for Collapsing -->
+                <div class="cursor-pointer flex justify-between items-center pb-4" onclick="toggleMenu('burger-menu-content')">
+                    <h4 class="text-3xl font-extrabold text-red-600 flex items-center mb-0">
+                        <span class="mr-3">🍔</span> The Burger Bar
+                    </h4>
+                    <!-- Initial State: Closed (rotate-0) for this section -->
+                    <svg id="burger-menu-arrow" class="w-6 h-6 text-red-600 transform transition-transform duration-300 rotate-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </div>
+                <!-- Menu Content - Starts Hidden -->
+                <div id="burger-menu-content" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-4 hidden">
+                    <!-- Burger -->
+                    <div class="food-card bg-gray-50 p-6 rounded-xl border border-gray-200">
+                        <h5 class="text-xl font-bold mb-2">The Classic Burger</h5>
+                        <p class="text-sm text-gray-500 mb-4">160g pure ground beef patty, signature house sauce, topped with cheddar cheese, pickles and onions. Served with fries.</p>
+                        <span class="text-2xl font-extrabold text-red-700">from R104.00</span>
+                    </div>
+                    <!-- Rib Burger -->
+                    <div class="food-card bg-gray-50 p-6 rounded-xl border border-gray-200">
+                        <h5 class="text-xl font-bold mb-2">Rib Burger</h5>
+                        <p class="text-sm text-gray-500 mb-4">160g pure ground beef burger with our signature house sauce, topped with cheddar cheese, pickles, onion and chili relish. Served with fries.</p>
+                        <span class="text-2xl font-extrabold text-red-700">from R135.00</span>
+                    </div>
+                    <!-- Mega Burger -->
+                    <div class="food-card bg-gray-50 p-6 rounded-xl border border-gray-200">
+                        <h5 class="text-xl font-bold mb-2">Mega Burger</h5>
+                        <p class="text-sm text-gray-500 mb-4">Double 160g pure ground beef burger with our signature house sauce, double cheese, onion and pickles. Served with fries.</p>
+                        <span class="text-2xl font-extrabold text-red-700">from R195.00</span>
+                    </div>
+                    <!-- Royal Fillet Steak Burger -->
+                    <div class="food-card bg-gray-50 p-6 rounded-xl border border-gray-200">
+                        <h5 class="text-xl font-bold mb-2">Royal Fillet Steak Burger</h5>
+                        <p class="text-sm text-gray-500 mb-4">Premium beef fillet burger with our signature house sauce, topped with cheese, grilled onion and pepper sauce. Served with fries.</p>
+                        <span class="text-2xl font-extrabold text-red-700">from R220.00</span>
+                    </div>
+                    <!-- Southern Fried Chicken Burger -->
+                    <div class="food-card bg-gray-50 p-6 rounded-xl border border-gray-200">
+                        <h5 class="text-xl font-bold mb-2">Southern Fried Chicken Burger</h5>
+                        <p class="text-sm text-gray-500 mb-4">Crispy cajun crumbed chicken fillet burger with our signature house sauce, cheddar cheese, tomatoes, pickles and jalapenos. Served with fries.</p>
+                        <span class="text-2xl font-extrabold text-red-700">from R150.00</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. The Grill Masters (Grills & Specialities) --><div class="mb-16">
+                <!-- Clickable Header for Collapsing -->
+                <div class="cursor-pointer flex justify-between items-center pb-4" onclick="toggleMenu('grill-menu-content')">
+                    <h4 class="text-3xl font-extrabold text-red-600 flex items-center mb-0">
+                        <span class="mr-3">🔥</span> The Grill Masters (Grills & Specialities)
+                    </h4>
+                    <!-- Initial State: Closed (rotate-0) for this section -->
+                    <svg id="grill-menu-arrow" class="w-6 h-6 text-red-600 transform transition-transform duration-300 rotate-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </div>
+                <!-- Menu Content - Starts Hidden -->
+                <div id="grill-menu-content" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-4 hidden">
+                    <!-- 500g Beef Ribs -->
+                    <div class="food-card bg-gray-50 p-6 rounded-xl border border-gray-200">
+                        <h5 class="text-xl font-bold mb-2">500g Beef Ribs & Fries</h5>
+                        <p class="text-sm text-gray-500 mb-4">500g Succulent beef ribs, slow-cooked and grilled to perfection. Served with crispy fries.</p>
+                        <span class="text-2xl font-extrabold text-red-700">from R325.00</span>
+                    </div>
+                    <!-- 300g Chops -->
+                    <div class="food-card bg-gray-50 p-6 rounded-xl border border-gray-200">
+                        <h5 class="text-xl font-bold mb-2">300g Chops, Fries & Garlic Roll</h5>
+                        <p class="text-sm text-gray-500 mb-4">300g Tender chops marinated in your choice of tikka spices or BBQ sauce. Served with fries and a garlic roll.</p>
+                        <span class="text-2xl font-extrabold text-red-700">from R241.00</span>
+                    </div>
+                    <!-- Mixed Grill -->
+                    <div class="food-card bg-gray-50 p-6 rounded-xl border border-gray-200">
+                        <h5 class="text-xl font-bold mb-2">Mixed Grill</h5>
+                        <p class="text-sm text-gray-500 mb-4">Generous mixed grill featuring club steak, sausage and chicken fillet in your choice of BBQ or Tikka flavour. Served with fries and a garlic roll.</p>
+                        <span class="text-2xl font-extrabold text-red-700">from R241.00</span>
+                    </div>
+                    <!-- 1/4 Chicken -->
+                    <div class="food-card bg-gray-50 p-6 rounded-xl border border-gray-200">
+                        <h5 class="text-xl font-bold mb-2">1/4 Chicken, Fries & Garlic Roll</h5>
+                        <p class="text-sm text-gray-500 mb-4">Quarter chicken marinated in your choice of tikka spices or BBQ sauce, grilled to perfection. Served with fries and a garlic roll.</p>
+                        <span class="text-2xl font-extrabold text-red-700">from R103.00</span>
+                    </div>
+                    <!-- 1/2 Chicken -->
+                    <div class="food-card bg-gray-50 p-6 rounded-xl border border-gray-200">
+                        <h5 class="text-xl font-bold mb-2">1/2 Chicken, Fries & Garlic Roll</h5>
+                        <p class="text-sm text-gray-500 mb-4">Half chicken marinated in your choice of tikka spices or BBQ sauce, grilled to perfection. Served with fries and garlic roll.</p>
+                        <span class="text-2xl font-extrabold text-red-700">from R129.00</span>
+                    </div>
+                    <!-- Full House Masala Steak Sandwich -->
+                    <div class="food-card bg-gray-50 p-6 rounded-xl border border-gray-200">
+                        <h5 class="text-xl font-bold mb-2">Full House Masala Steak Sandwich</h5>
+                        <p class="text-sm text-gray-500 mb-4">Hearty sandwich with a spicy masala steak, cheese, egg, chips and fresh salad.</p>
+                        <span class="text-2xl font-extrabold text-red-700">from R98.00</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. Daytime Meals --><div class="mb-16">
+                <!-- Clickable Header for Collapsing -->
+                <div class="cursor-pointer flex justify-between items-center pb-4" onclick="toggleMenu('daytime-menu-content')">
+                    <h4 class="text-3xl font-extrabold text-red-600 flex items-center mb-0">
+                        <span class="mr-3">🌞</span> Daytime Meals
+                    </h4>
+                    <!-- Initial State: Closed (rotate-0) for this section -->
+                    <svg id="daytime-menu-arrow" class="w-6 h-6 text-red-600 transform transition-transform duration-300 rotate-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </div>
+                <!-- Menu Content - Starts Hidden -->
+                <div id="daytime-menu-content" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-4 hidden">
+                    <!-- Boerewors Roll & Fries -->
+                    <div class="food-card bg-gray-50 p-6 rounded-xl border border-gray-200">
+                        <h5 class="text-xl font-bold mb-2">Boerewors Roll & Fries</h5>
+                        <p class="text-sm text-gray-500 mb-4">Traditional South African boerewors sausage served in a fresh roll with a side of crispy fries.</p>
+                        <span class="text-2xl font-extrabold text-red-700">from R60.00</span>
+                    </div>
+                    <!-- Polony Chip Roll -->
+                    <div class="food-card bg-gray-50 p-6 rounded-xl border border-gray-200">
+                        <h5 class="text-xl font-bold mb-2">Polony Chip Roll</h5>
+                        <p class="text-sm text-gray-500 mb-4">Freshly sliced polony served in a roll with crispy fries.</p>
+                        <span class="text-2xl font-extrabold text-red-700">from R50.00</span>
+                    </div>
+                    <!-- Chilli Cheese Russian & Chips -->
+                    <div class="food-card bg-gray-50 p-6 rounded-xl border border-gray-200">
+                        <h5 class="text-xl font-bold mb-2">Chilli Cheese Russian & Chips</h5>
+                        <p class="text-sm text-gray-500 mb-4">Spicy russian sausage topped with melted cheese and served with crispy fries.</p>
+                        <span class="text-2xl font-extrabold text-red-700">from R65.00</span>
+                    </div>
+                    <!-- Penny & Atchar Chip Roll -->
+                    <div class="food-card bg-gray-50 p-6 rounded-xl border border-gray-200">
+                        <h5 class="text-xl font-bold mb-2">Penny & Atchar Chip Roll</h5>
+                        <p class="text-sm text-gray-500 mb-4">Classic chip roll with penny polony and spicy atchar sauce.</p>
+                        <span class="text-2xl font-extrabold text-red-700">from R50.00</span>
+                    </div>
+                    <!-- Hot Chips - Regular -->
+                    <div class="food-card bg-gray-50 p-6 rounded-xl border border-gray-200">
+                        <h5 class="text-xl font-bold mb-2">Hot Chips - Regular</h5>
+                        <p class="text-sm text-gray-500 mb-4">Crispy, golden-brown french fries, perfectly seasoned.</p>
+                        <span class="text-2xl font-extrabold text-red-700">from R38.00</span>
+                    </div>
+                    <!-- Hot Chips - Large -->
+                    <div class="food-card bg-gray-50 p-6 rounded-xl border border-gray-200">
+                        <h5 class="text-xl font-bold mb-2">Hot Chips - Large</h5>
+                        <p class="text-sm text-gray-500 mb-4">Large portion of crispy, golden-brown french fries, perfectly seasoned.</p>
+                        <span class="text-2xl font-extrabold text-red-700">from R59.00</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. Loaded Fries --><div class="mb-16">
+                <!-- Clickable Header for Collapsing -->
+                <div class="cursor-pointer flex justify-between items-center pb-4" onclick="toggleMenu('loadedfries-menu-content')">
+                    <h4 class="text-3xl font-extrabold text-red-600 flex items-center mb-0">
+                        <span class="mr-3">🍟</span> Loaded Fries
+                    </h4>
+                    <!-- Initial State: Closed (rotate-0) for this section -->
+                    <svg id="loadedfries-menu-arrow" class="w-6 h-6 text-red-600 transform transition-transform duration-300 rotate-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </div>
+                <!-- Menu Content - Starts Hidden -->
+                <div id="loadedfries-menu-content" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-4 hidden">
+                    <!-- Chilli Cheese Loaded Fries -->
+                    <div class="food-card bg-gray-50 p-6 rounded-xl border border-gray-200">
+                        <h5 class="text-xl font-bold mb-2">Chilli Cheese Loaded Fries</h5>
+                        <p class="text-sm text-gray-500 mb-4">Crispy fries topped with spicy chilli and melted cheese.</p>
+                        <span class="text-2xl font-extrabold text-red-700">from R104.00</span>
+                    </div>
+                    <!-- BBQ Steak Loaded Fries -->
+                    <div class="food-card bg-gray-50 p-6 rounded-xl border border-gray-200">
+                        <h5 class="text-xl font-bold mb-2">BBQ Steak Loaded Fries</h5>
+                        <p class="text-sm text-gray-500 mb-4">Crispy fries topped with tender BBQ steak strips.</p>
+                        <span class="text-2xl font-extrabold text-red-700">from R117.00</span>
+                    </div>
+                    <!-- BBQ Chicken Loaded Fries -->
+                    <div class="food-card bg-gray-50 p-6 rounded-xl border border-gray-200">
+                        <h5 class="text-xl font-bold mb-2">BBQ Chicken Loaded Fries</h5>
+                        <p class="text-sm text-gray-500 mb-4">Crispy fries topped with juicy BBQ chicken pieces.</p>
+                        <span class="text-2xl font-extrabold text-red-700">from R117.00</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section --><section id="about" class="py-16 bg-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h3 class="text-4xl section-heading mb-8">Our Story</h3>
+            <div class="lg:flex lg:space-x-12">
+                <div class="lg:w-2/3">
+                    <p class="text-lg text-gray-700 mb-6">
+                        Founded by two friends with a shared passion for bold flavors,  2 Guyz Pizza & Grill  was born out of a simple idea: why settle for one kind of comfort food when you can master two? We believe that a great meal can solve any problem, whether it's the perfect crispy crust or the smoky char of a tender cut of meat.
+                    </p>
+                    <p class="text-lg text-gray-700 mb-6">
+                        We are committed to using only the freshest local ingredients to deliver a consistent, high-quality experience. From the first bite of our Margherita pizza to the last piece of our succulent beef ribs, we promise a flavor journey that keeps you coming back for more. We're proud to be a local favorite, serving up smiles, one slice and one sizzle at a time.
+                    </p>
+                </div>
+                <div class="lg:w-1/3 mt-8 lg:mt-0 bg-white p-6 rounded-xl shadow-lg">
+                    <h4 class="text-2xl font-bold text-red-600 mb-4">Our Promise</h4>
+                    <ul class="space-y-3 text-gray-700">
+                        <li class="flex items-start">
+                            <span class="text-red-500 mr-2 text-xl font-bold">✓</span>
+                            <span> Freshness First:  Locally sourced ingredients for superior taste.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-red-500 mr-2 text-xl font-bold">✓</span>
+                            <span> Dual Mastery:  Expertise in both authentic Italian pizza and SA-style grilling.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-red-500 mr-2 text-xl font-bold">✓</span>
+                            <span> Family Owned:  Dedicated to serving our community with passion.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Location Footer --><footer id="contact" class="bg-gray-800 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-8">
+
+            <!-- Location --><div>
+                <h5 class="text-2xl font-bold mb-4 text-red-500">Find Us</h5>
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d827.0636400664469!2d18.52333073301246!3d-33.98599464202948!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1dcc453f102ed21f%3A0x971548f8e31e54ac!2s2Guyz%20Pizza%20%7C%20Grill!5e0!3m2!1sen!2sza!4v1762156974888!5m2!1sen!2sza" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" class="w-auto h-auto rounded-lg"></iframe>
+            </div>
+
+            <!-- Contact --><div>
+                <h5 class="text-2xl font-bold mb-4 text-red-500">Get in Touch</h5>
+                <p class="text-gray-300 mb-2">Phone: (021) 555-PIZZA</p>
+                <p class="text-gray-300">Email: info@2guyzpizzagrill.co.za</p>
+                <div class="mt-4 flex space-x-4">
+                    <!-- Placeholder Icons for Social Media --><a href="https://www.tiktok.com/@2.guyz.pizza.gril" target="_blank" class="text-gray-300 hover:text-red-500 transition duration-300">TikTok</a>
+                    <a href="https://www.instagram.com/2guyzpizzagrill/" class="text-gray-300 hover:text-red-500 transition duration-300">Instagram</a>
+                    
+                </div>
+            </div>
+
+            <!-- Orders/Delivery --><div>
+                <h5 class="text-2xl font-bold mb-4 text-red-500">Order & Delivery</h5>
+                <p class="text-gray-300 mb-4">Available for delivery via Mr D and Uber Eats.</p>
+                <button  class="w-full px-6 py-3 bg-blue-600 text-white font-bold rounded-lg hover:bg-red-500 transition duration-300">
+                    Order On Mr D
+                </button>
+                <br/><br/>
+                <button  class="w-full px-6 py-3 bg-green-600 text-white font-bold rounded-lg hover:bg-red-500 transition duration-300">
+                    Order On UberEats
+                </button>
+            </div>
+        </div>
+
+        <div class="mt-8 text-center text-gray-500 text-sm border-t border-gray-700 pt-4">
+            &copy; 2025 2 Guyz Pizza & Grill. All Rights Reserved.
+            Designed By JM.Dev
+        </div>
+    </footer>
+
+</body>
+<body class="antialiased">
+
+    <!-- JavaScript for Collapsible Menu --><script>
+        function toggleMenu(contentId) {
+            const content = document.getElementById(contentId);
+            const arrowId = contentId.replace('-content', '-arrow');
+            const arrow = document.getElementById(arrowId);
+
+            if (content.classList.contains('hidden')) {
+                // Show content
+                content.classList.remove('hidden');
+                arrow.classList.remove('rotate-0');
+                arrow.classList.add('rotate-180');
+            } else {
+                // Hide content
+                content.classList.add('hidden');
+                arrow.classList.remove('rotate-180');
+                arrow.classList.add('rotate-0');
+            }
+        }
+    </script>
+</html>
